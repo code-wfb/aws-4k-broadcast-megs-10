@@ -1,0 +1,25 @@
+# Local .terraform directory
+.terraform/
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Exclude sensitive var files
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include default terraform.tfvars if needed (uncomment if safe)
+# !terraform.tfvars
+
+# CLI configuration files
+.terraformrc
+terraform.rc

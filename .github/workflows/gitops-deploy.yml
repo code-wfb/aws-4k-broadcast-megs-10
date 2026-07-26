@@ -1,0 +1,37 @@
+name: "GitOps 4K Broadcast Pipeline Master"
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  gitops_execution:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Zip Lambda AIOps
+        run: |
+          cd src/lambda_aiops
+          zip -r ../../terraform/modules/aiops/lambda_aiops.zip handler.py
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.8.0
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Terraform Init & Apply
+        run: |
+          cd terraform
+          terraform init
+          terraform apply -auto-approve
